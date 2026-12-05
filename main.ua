@@ -72,3 +72,73 @@ Strip     ← ▽¬+⊃\↧⍜⇌\↧⊸∊"\n\s\t"
     ⊙◌ ⍢(+1⊙∘|×⊃(¬CheckPrefix|>⊙⧻)) 1
   )
 └─╴
+
+┌─╴Op ~ Eval Parse
+  |App {N}
+  |Mul {N}
+  |Div {N}
+  |Rep {A B}
+  |Oct
+  |Bksp
+
+  # op ? bracketed
+  Parse ← ⍡(
+    Oct ⍩°$"[oct]"
+  | Bksp ⍩°$"[bksp]"
+  | Mul ⋕ ⍩°$"[*_]"
+  | Div ⋕ ⍩°$"[/_]"
+  | Rep ∩⋕ ⍩°$"[_->_]"
+  | App⋕ ⍩°$"[_]"
+  )
+
+  Replace ↚ (
+    ⊃(⊙⋅∘|⋅∘)
+    ⍜▽(↯⧻) ⊸=
+  )
+  ConvertOct ↚ ⋕ +@0 ⊂0 ◌ ⍢(⊙⊂⊃(⌊÷8|◿8)|⊸>0) ⊙[]
+  # result ? op n
+  Eval ← (
+    ⍡(+⊙(×10) ⍩°App
+    | × ⍩°Mul
+    | ⌊÷ ⍩°Div
+    | ⋕+@0Replace⊙⊙(-@0°⋕)⍩°Rep
+    | ConvertOct ⍩°Oct
+    | ⌊÷10⍩°Bksp
+    | ¯∞ ⋅◌ ?
+    )
+  )
+
+└─╴
+
+┌─╴Day₅
+  In ← (Strip &fras "input/day05_sample.txt")
+  P₁ ← (
+    ⊜(□Parse) ⊸≠@\s In
+    /+ ◴ ≡◇(∧◇Eval ⊙0) /◇⊂ ≡⌟(□≡□⧅(1⋅◌)) +1⇡3
+  )
+
+  # neighbours ? n ops
+  FindNs ← ▽⊸<10000 ◴≡˜◇Eval
+  ~GraphIter {
+    N ← 0
+    Ns ← []
+    Closed
+    Open
+    Ops
+  } (
+    °⊸N ⊸(⊢Open)
+    ⍜Closed(˜(insert˙⊙∘))⟜N
+    ⍜Open(˜remove)⟜N
+    °⊸Ns FindNs ⊸(⊃(N|Ops))
+    ⍜Ns(▽¬⤚≡⌟has)⟜Closed
+    ⍜Open(˜∧(insert˙⊙∘))⟜Ns
+    ⊃(Closed|Open|Ops)
+  )
+  P₂ ← (
+    ⊜(□Parse) ⊸≠@\s In
+    map[][] map[0][0]
+    ⍢GraphIter (>0⧻◌)
+    ⊙◌
+    /+
+  )
+└─╴
