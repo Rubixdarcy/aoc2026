@@ -2,6 +2,7 @@
 
 SpaceList ← ⊜⋕⊸≠@\s
 NLList    ← ⊜⋕⊸≠@\n
+CommaList ← ⊜⋕⊸≠@,
 Strip     ← ▽¬+⊃\↧⍜⇌\↧⊸∊"\n\s\t"
 
 ┌─╴Day₁
@@ -140,5 +141,42 @@ Strip     ← ▽¬+⊃\↧⍜⇌\↧⊸∊"\n\s\t"
     ⍢GraphIter (>0⧻◌)
     ⊙◌
     /+
+  )
+└─╴
+
+┌─╴Day₆
+  In ← (⊜(⊓{⋕|CommaList}°$"_-_") ⊸≠@\n Strip &fras "input/day06.txt")
+
+  P₁ ← (
+    ⊙[] ⊂⊸⍜⍉↻₁ /◇⊂≡(□≡⊂ °{⊙∘}) In
+    ⍢(|2.2
+      ⊚+⊃=₂=₃⊸⊕(⧻)⊸(⊢⍉)
+      ⊃(∘|⊂⋅⊙⋅∘)◡(▽¬⊸≡⌞(/↥∊))
+    )(>0⧻⊙◌)
+    ◌
+    +1⊢⊚¬˜∊+1⇡⊸/↥
+  )
+
+  # neigbours ? neigbourRows n
+  Ns ← ▽=⊃(⋅∘|⊢|⊣)
+
+  # dist ? edges src dest
+  Dist ← (
+    ⊃(⋅∘|⊙⋅∘)
+    -1⧻⊢ path(˜Ns)(=⊙⋅∘)
+  )
+  # pairs ? n
+  Circ ← ♭₂ ⊞× C₂ ⍉⊟⟜-⊸(⇡+1)
+
+  Ids ← [1 2 3]
+  # Coords ← [11_20 10_22 12_20]
+  # Target ← 7
+  Coords ← [47_30 29_59 56_35]
+  Target ← 2026
+
+  P₂ ← (
+    ⍉⊂⊸⍜⍉↻₁ /◇⊂≡(□≡⊂ °{⊙∘}) In
+    ≡⌞₂Dist ⊙(Target Ids)
+    ▽×⊃(∊⊙⋅∘|∊⋅⊙∘|⋅⋅∘) °{⊙⊙∘} ≡(□◇⧋+)Coords≡(□Circ)
   )
 └─╴
