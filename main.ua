@@ -200,3 +200,48 @@ Strip     ← ▽¬+⊃\↧⍜⇌\↧⊸∊"\n\s\t"
     ≡⌟₂(⊏⊙⋅∘⍢(Calc|≤))
   )
 └─╴
+
+┌─╴Day₉
+  In ← (Strip &fras "input/day09.txt")
+
+  Up    ← 1_0_0_0
+  Down  ← 0_1_0_0
+  Left  ← 0_0_1_0
+  Right ← 0_0_0_1
+
+  T ← ⍉↯∞_2{
+    @. 0_0_0_0
+    @# +1 +Up+Down+Left Right
+    @| +1 + Left Right
+    @- +1 + Up Down
+    @F +1 + Up Left
+    @7 +1 + Up Right
+    @L +1 + Down Left
+    @J +1 + Down Right
+  }
+  MFC ← ≡₀°□˜⊏⊣T⋉⊢T
+  CFM ← ≡₀°□˜⊏⊢T⬚0⋉⊣T≡₁□
+
+  RateCard ← ⍉↯ ∞_2 {
+    @. 0 @# 0 @| 2 @- 3
+    @F 5 @7 7 @L 11 @J 13
+  }
+  Price ← ×⊓(+1+⊢₂×1_1000|°□⊡˜⋉⊙(⊢₂RateCard)□)
+
+  DG ← ⨬(⋅∘|&p/(⊂⊂⊙"\n") ⊸CFM &p$"\n_:") 0
+
+  Distribute ← DG"Distribute" ⍜(⊢₄ ⤸₂)⬚2⊓(
+    ⊃(↥⊙(↻¯1)|↥↻1)
+  | ⊃(↥⊙(↻ 0_¯1)|↥↻ 0_1)
+  )
+  Deduce ← (
+    ⊃(=1/+⤸₂|⊏⊓(⬚0˜⋉1|⍉)) /↧⤸₂ ≠3◡(+¤¤) ⍉↘₂≡°□⊣T # drop the . and # chars from T
+    DG"Deduce" +⊓⌞(×|×¬)
+  )
+
+  P₁ ← (
+    DG"Start" MFC ⊜∘ ⊸≠@\n In
+    ⍥(Deduce Distribute) ∞
+    /+♭ ≡₋₂Price °⊡ CFM
+  )
+└─╴
