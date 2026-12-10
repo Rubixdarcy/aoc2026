@@ -245,3 +245,18 @@ Strip     ← ▽¬+⊃\↧⍜⇌\↧⊸∊"\n\s\t"
     /+♭ ≡₋₂Price °⊡ CFM
   )
 └─╴
+
+┌─╴Day₁₀
+  Route ← ⨬(-1⧻⊢|∞)=0⊸⧻ path(▽⤚⊡⧋+A₂⊙⋅∘)(≍) # Length ? Src dest Map
+  SolveMap ← (
+    ⊃(⊚=@@|⊚=@S|≠@#) ⊜∘⊸≠@\n
+    ⊢⤸₂ ⊞Route ⊙⊙¤
+    /+⊡⊚⊸≠∞
+  )
+  P₁ ← (/× ⊜SolveMap =0⊸⚇"\n\n" Strip &fras "input/day10.txt")
+
+  Neighbours₂ ← +⊓⌞(×|×¬) ⊃(⊡⊙⋅∘|∘|¤⋅∘) ⊸⧋+⍜⍉¤A₂     # neighbours ? robots map
+  Route₂      ← -1 ⧻⊢ path(Neighbours₂⊙⋅∘|≍|/↥/+⍉⌵-) # length ? src dest map
+  SolveMap₂   ← Route₂ ⊃(⊚=@@|⊚=@S|≠@#) ⊜∘⊸≠@\n      # length ? map
+  P₂          ← (/× ⊜(SolveMap₂) =0⊸⚇"\n\n" Strip &fras "input/day10.txt")
+└─╴
